@@ -1,87 +1,161 @@
-# WeatherIQ — Advanced Weather Application
+# WeatherIQ 🌦️
 
-A polished desktop weather app built with Python + Tkinter, powered by the
-OpenWeatherMap API.
+### Intelligent Weather Forecasting Desktop Application
+
+WeatherIQ is a modern desktop weather application built using Python and Tkinter that provides real-time weather updates, forecasts, and automatic location detection through API integration.
+
+The application is designed with a responsive GUI, asynchronous API calls, and modular architecture to deliver a smooth user experience without UI freezing.
 
 ---
 
 ## Features
 
-| Feature | Details |
-|---|---|
-| City search | Type any city name and press Enter or click Search |
-| GPS / auto-location | One click detects your location via IP geolocation |
-| Current weather | Temperature, Feels Like, Humidity, Wind, Pressure, Visibility, Sunrise/Sunset |
-| Hourly forecast | Next 8 time slots (≈ 24 h) with icons and temperatures |
-| 5-day forecast | Daily high / low + dominant condition per day |
-| Unit switching | Toggle °C ↔ °F on the fly — data refreshes instantly |
-| Weather icons | Downloaded from OpenWeatherMap CDN and cached in memory |
-| Emoji fallback | If Pillow or network is unavailable, uses Unicode weather symbols |
-| Non-blocking UI | All API calls run in background threads — the window never freezes |
-| Error handling | Invalid key, city not found, no internet, empty input — all handled gracefully |
+### Current Weather Information
+
+* Real-time weather updates
+* Temperature and feels-like temperature
+* Humidity levels
+* Wind speed
+* Atmospheric pressure
+* Visibility information
+* Sunrise and sunset timings
+
+### Forecasting
+
+* Hourly weather forecast
+* Multi-day weather predictions
+* Dynamic weather condition updates
+
+### User Experience
+
+* Search weather by city name
+* Automatic location detection
+* Celsius / Fahrenheit conversion
+* Dynamic weather icons
+* Responsive GUI with non-blocking operations
+* Robust error handling
 
 ---
 
-## Project Structure
+# Tech Stack
 
-```
+**Language**
+
+* Python 3.10+
+
+**GUI**
+
+* Tkinter
+
+**API Integration**
+
+* OpenWeatherMap API
+
+**Libraries**
+
+* requests
+* python-dotenv
+* Pillow
+* threading
+
+---
+
+# Project Structure
+
+```text
 WeatherIQ/
-├── main.py                  # Entry point
-├── config.py                # API settings, theme colors, fonts
-├── .env                     # Your API key (never commit this)
+
+├── main.py
+
+├── config.py
+
+├── .env
+
 ├── requirements.txt
+
 │
+
 ├── gui/
-│   ├── app.py               # Main Tkinter window & controller
-│   └── components.py        # Reusable widgets (cards, rows, spinner…)
+
+│   ├── app.py
+
+│   └── components.py
+
 │
+
 ├── services/
-│   ├── weather_service.py   # OpenWeatherMap API calls + parsing
-│   └── location_service.py  # IP-based auto location detection
+
+│   ├── weather_service.py
+
+│   └── location_service.py
+
 │
+
 ├── utils/
-│   └── converters.py        # Temperature & wind unit conversions
+
+│   └── converters.py
+
 │
+
 └── assets/
-    └── icons/               # (reserved for offline icon cache)
+
+    └── icons/
+
 ```
 
 ---
 
-## Quick Start
+# Installation
 
-### 1. Get a free API key
+## Clone Repository
 
-Sign up at <https://openweathermap.org/api> → choose the **Free** plan →
-copy your key from the dashboard.
+```bash
+git clone <repository-url>
 
-### 2. Set your API key
-
-Open `.env` (already present in the project folder) and replace the
-placeholder:
-
-```
-WEATHER_API_KEY=paste_your_key_here
+cd WeatherIQ
 ```
 
-> Note: new keys take ~10 minutes to activate after registration.
+## Create Virtual Environment
 
-### 3. Install dependencies
+```bash
+python -m venv venv
+```
+
+Activate:
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Mac/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-All dependencies:
+---
 
-| Package | Purpose |
-|---|---|
-| `requests` | HTTP calls to the weather and location APIs |
-| `Pillow` | Download and display weather icon images |
-| `python-dotenv` | Load the API key from `.env` |
-| `geopy` | Optional — reserved for future geocoding features |
+# Environment Variables
 
-### 4. Run the app
+Create a `.env` file:
+
+```env
+WEATHER_API_KEY=YOUR_API_KEY
+```
+
+Get your API key from OpenWeatherMap.
+
+---
+
+# Run Application
 
 ```bash
 python main.py
@@ -89,31 +163,71 @@ python main.py
 
 ---
 
-## Usage
+# System Design Overview
 
-* **Search**: Type a city name in the search box and press **Enter** or click **Search**.
-* **Auto location**: Click **📍 My Location** to detect your city automatically.
-* **Switch units**: Click **°C** or **°F** in the top-right corner. The app
-  re-fetches data immediately in the new unit.
-* **Scroll**: Use your mouse wheel or the scrollbar to see the full forecast.
+```text
+User Input / GPS
+
+↓
+
+GUI Layer (Tkinter)
+
+↓
+
+Weather Service Layer
+
+↓
+
+OpenWeather API
+
+↓
+
+JSON Parsing
+
+↓
+
+Display Forecast + Weather Data
+```
 
 ---
 
-## Troubleshooting
+# Error Handling
 
-| Error | Fix |
-|---|---|
-| `No API key found` | Edit `.env` and set `WEATHER_API_KEY=<your_key>` |
-| `Invalid API key` | Check for typos; new keys take ~10 min to activate |
-| `City not found` | Try a different spelling or include the country code (e.g. `Paris,FR`) |
-| `Could not detect location` | Your network may block IP geolocation; use the search box instead |
-| Icons not showing | Ensure Pillow is installed: `pip install Pillow` |
+The application handles:
+
+* Invalid API keys
+* Invalid city names
+* Network failures
+* Missing input
+* API response failures
+* Location detection failures
 
 ---
 
-## Tech Stack
+# Future Improvements
 
-- **Python 3.10+**
-- **Tkinter** (bundled with Python — no extra install needed)
-- **OpenWeatherMap API** (free tier)
-- **python-dotenv** · **requests** · **Pillow**
+* Weather alerts
+* Air quality monitoring
+* Historical weather analytics
+* Offline caching
+* Interactive charts
+* Theme customization
+
+---
+
+# Key Learning Outcomes
+
+* REST API Integration
+* JSON Parsing
+* Multi-threading in Python
+* GUI Development with Tkinter
+* Environment Variable Management
+* Modular Software Architecture
+
+---
+
+## Author
+
+Anuj Kumar
+
+Built as part of Python-focused learning and internship preparation.
