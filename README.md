@@ -1,10 +1,7 @@
-# WeatherIQ 🌦️
+# WeatherIQ — Advanced Weather Application
 
-### Intelligent Weather Forecasting Desktop Application
-
-WeatherIQ is a modern desktop weather application built using Python and Tkinter that provides real-time weather updates, forecasts, and automatic location detection through API integration.
-
-The application is designed with a responsive GUI, asynchronous API calls, and modular architecture to deliver a smooth user experience without UI freezing.
+A polished desktop weather app built with Python + Tkinter, powered by the
+OpenWeatherMap API.
 
 ---
 
@@ -226,8 +223,9 @@ The application handles:
 
 ---
 
-## Author
+## Tech Stack
 
-Anuj Kumar
-
-Built as part of Python-focused learning and internship preparation.
+- **Python 3.10+**
+- **Tkinter** (bundled with Python — no extra install needed)
+- **OpenWeatherMap API** (free tier)
+- **python-dotenv** · **requests** · **Pillow**
